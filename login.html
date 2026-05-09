@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - MarvelFlix</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #111; color: #fff; font-family: Arial; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .box { background: #1e1e1e; padding: 30px; border-radius: 10px; width: 320px; border: 1px solid #333; }
+    h2 { color: #e8232a; margin-bottom: 20px; text-align: center; }
+    input { width: 100%; padding: 10px; margin-bottom: 12px; background: #333; border: 1px solid #555; color: #fff; border-radius: 5px; }
+    button { width: 100%; padding: 10px; background: #e8232a; border: none; color: #fff; border-radius: 5px; cursor: pointer; font-weight: bold; margin-bottom: 8px; }
+    .link { text-align: center; font-size: 0.85rem; color: #888; margin-top: 8px; }
+    .link a { color: #e8232a; text-decoration: none; cursor: pointer; }
+    .msg { text-align: center; color: #f5a623; font-size: 0.85rem; margin-top: 6px; }
+    .forgot-box { display: none; margin-top: 14px; border-top: 1px solid #333; padding-top: 14px; }
+    .forgot-box button { background: #444; }
+    .green { color: #4caf50; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>MarvelFlix Login</h2>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <div class="msg" id="msg"></div>
+    <div class="link"><a onclick="toggleForgot()">Forgot Password?</a></div>
+    <div class="link">No account? <a href="/register.html">Register here</a></div>
+
+    <div class="forgot-box" id="forgotBox">
+      <input type="email" id="forgotEmail" placeholder="Enter your email">
+      <button onclick="forgotPassword()">Reset Password</button>
+      <div class="msg green" id="forgotMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    function toggleForgot() {
+      const box = document.getElementById('forgotBox');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    async function login() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      document.getElementById('msg').textContent = data.message;
+      if (data.user_id) {
+        localStorage.setItem('user_id', data.user_id);
+        localStorage.setItem('username', data.username);
+        window.location.href = '/';
+      }
+    }
+
+    async function forgotPassword() {
+      const email = document.getElementById('forgotEmail').value;
+      const res = await fetch('/forgotpassword', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      document.getElementById('forgotMsg').textContent = data.message;
+    }
+  </script>
+</body>
+</html>

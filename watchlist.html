@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Watchlist - MarvelFlix</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .watchlist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; padding: 20px; }
+    .empty-msg { text-align: center; padding: 60px; color: #444; font-size: 1rem; }
+    .page-title { font-size: 1.3rem; font-weight: bold; color: #e8232a; padding: 20px; border-left: 3px solid #e8232a; margin: 16px 20px 0; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">MarvelFlix</div>
+  <div class="nav-right">
+    <a href="/" style="background:#333; color:#fff; padding:5px 14px; border-radius:20px; font-size:0.8rem; text-decoration:none;">🏠 Home</a>
+    <span id="navUser" style="font-size:0.85rem; color:#f5a623;"></span>
+    <button id="logoutBtn" onclick="logout()" style="display:none; background:#333; border:1px solid #555; color:#fff; padding:5px 12px; border-radius:20px; cursor:pointer; font-size:0.8rem;">Logout</button>
+  </div>
+</nav>
+
+<div class="page-title">🔖 My Watchlist</div>
+<div class="watchlist-grid" id="watchlistGrid"></div>
+<div id="toast"></div>
+
+<script>
+const movies = [
+  { id:1,  title:"Iron Man",                        year:2008, rating:7.9, img:"images/1.jpeg"  },
+  { id:2,  title:"The Incredible Hulk",             year:2008, rating:6.7, img:"images/2.jpeg"  },
+  { id:3,  title:"Iron Man 2",                      year:2010, rating:7.0, img:"images/3.jpeg"  },
+  { id:4,  title:"Thor",                            year:2011, rating:7.0, img:"images/4.jpeg"  },
+  { id:5,  title:"Captain America: First Avenger",  year:2011, rating:7.0, img:"images/5.jpeg"  },
+  { id:6,  title:"The Avengers",                    year:2012, rating:8.0, img:"images/6.jpeg"  },
+  { id:7,  title:"Iron Man 3",                      year:2013, rating:7.1, img:"images/7.jpeg"  },
+  { id:8,  title:"Thor: The Dark World",            year:2013, rating:6.8, img:"images/8.jpeg"  },
+  { id:9,  title:"Captain America: Winter Soldier", year:2014, rating:7.7, img:"images/9.jpeg"  },
+  { id:10, title:"Guardians of the Galaxy",         year:2014, rating:8.0, img:"images/10.jpeg" },
+  { id:11, title:"Avengers: Age of Ultron",         year:2015, rating:7.3, img:"images/11.jpeg" },
+  { id:12, title:"Ant-Man",                         year:2015, rating:7.3, img:"images/12.jpeg" },
+  { id:13, title:"Captain America: Civil War",      year:2016, rating:7.8, img:"images/13.jpeg" },
+  { id:14, title:"Doctor Strange",                  year:2016, rating:7.5, img:"images/14.jpeg" },
+  { id:15, title:"Guardians of the Galaxy Vol. 2",  year:2017, rating:7.6, img:"images/15.jpeg" },
+  { id:16, title:"Spider-Man: Homecoming",          year:2017, rating:7.4, img:"images/16.jpeg" },
+  { id:17, title:"Thor: Ragnarok",                  year:2017, rating:7.9, img:"images/17.jpeg" },
+  { id:18, title:"Black Panther",                   year:2018, rating:7.3, img:"images/18.jpeg" },
+  { id:19, title:"Avengers: Infinity War",          year:2018, rating:8.4, img:"images/19.jpeg" },
+  { id:20, title:"Ant-Man and the Wasp",            year:2018, rating:7.0, img:"images/20.jpeg" },
+  { id:21, title:"Captain Marvel",                  year:2019, rating:6.8, img:"images/21.jpeg" },
+  { id:22, title:"Avengers: Endgame",               year:2019, rating:8.4, img:"images/22.jpeg" },
+  { id:23, title:"Spider-Man: Far From Home",       year:2019, rating:7.4, img:"images/23.jpeg" },
+  { id:24, title:"Black Widow",                     year:2021, rating:6.7, img:"images/24.jpeg" },
+  { id:25, title:"Shang-Chi: Legend of Ten Rings",  year:2021, rating:7.4, img:"images/25.jpeg" },
+  { id:26, title:"Eternals",                        year:2021, rating:6.3, img:"images/26.jpeg" },
+  { id:27, title:"Spider-Man: No Way Home",         year:2021, rating:8.2, img:"images/27.jpeg" },
+  { id:28, title:"Doctor Strange: Multiverse",      year:2022, rating:6.9, img:"images/28.jpeg" },
+  { id:29, title:"Thor: Love and Thunder",          year:2022, rating:6.2, img:"images/29.jpeg" },
+  { id:30, title:"Black Panther: Wakanda Forever",  year:2022, rating:6.7, img:"images/30.jpeg" },
+  { id:31, title:"Ant-Man: Quantumania",            year:2023, rating:6.1, img:"images/31.jpeg" },
+  { id:32, title:"Guardians of the Galaxy Vol. 3",  year:2023, rating:7.9, img:"images/32.jpeg" },
+  { id:33, title:"The Marvels",                     year:2023, rating:5.5, img:"images/33.jpeg" },
+  { id:34, title:"Deadpool & Wolverine",            year:2024, rating:7.7, img:"images/34.jpeg" },
+  { id:35, title:"Captain America: Brave New World",year:2025, rating:5.9, img:"images/35.jpeg" },
+  { id:36, title:"Thunderbolts*",                   year:2025, rating:7.3, img:"images/36.jpeg" },
+  { id:37, title:"Fantastic Four: First Steps",     year:2025, rating:null, img:"images/37.jpeg" },
+  { id:38, title:"Spider-Man: Brand New Day",       year:2026, rating:null, img:"images/38.jpeg" },
+  { id:39, title:"Avengers: Doomsday",              year:2026, rating:null, img:"images/39.jpeg" },
+  { id:40, title:"Avengers: Secret Wars",           year:2027, rating:null, img:"images/40.jpeg" },
+];
+
+function checkLogin() {
+  const username = localStorage.getItem('username');
+  const user_id  = localStorage.getItem('user_id');
+  if (username && user_id) {
+    document.getElementById('navUser').textContent = '👤 ' + username;
+    document.getElementById('logoutBtn').style.display = 'inline-block';
+  } else {
+    window.location.href = '/login.html';
+  }
+}
+
+function logout() {
+  localStorage.removeItem('user_id');
+  localStorage.removeItem('username');
+  window.location.href = '/login.html';
+}
+
+async function loadWatchlist() {
+  const user_id = localStorage.getItem('user_id');
+  const res = await fetch('/watchlist/' + user_id);
+  const data = await res.json();
+  const saved = data.watchlist;
+  const grid = document.getElementById('watchlistGrid');
+  if (saved.length === 0) {
+    grid.innerHTML = '<div class="empty-msg">😕 No movies saved yet!<br><br><a href="/" style="color:#e8232a;">Browse Movies</a></div>';
+    return;
+  }
+  const savedMovies = movies.filter(m => saved.includes(m.id));
+  grid.innerHTML = savedMovies.map(m => `
+    <div class="card" style="aspect-ratio:2/3; position:relative; border-radius:7px; overflow:hidden; background:#222; cursor:pointer;">
+      <img src="${m.img}" alt="${m.title}" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.background='#333'">
+      ${m.rating ? `<div class="card-rating">⭐${m.rating}</div>` : ''}
+      <div class="card-info">${m.title}</div>
+    </div>`).join('');
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+checkLogin();
+loadWatchlist();
+</script>
+</body>
+</html>

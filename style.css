@@ -1,0 +1,240 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #141414;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* NAVBAR */
+nav {
+  background: #141414;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #222;
+}
+.logo { color: #e8232a; font-size: 1.7rem; font-weight: bold; }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+nav input {
+  background: #333;
+  border: 1px solid #555;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 4px;
+  width: 200px;
+  outline: none;
+}
+#themeBtn {
+  background: transparent;
+  border: 1px solid #555;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+#themeBtn:hover { background: #e8232a; border-color: #e8232a; }
+
+/* FILTERS */
+.filters {
+  padding: 10px 24px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: #141414;
+  border-bottom: 1px solid #222;
+}
+.filters button {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #ccc;
+  padding: 5px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: all 0.2s;
+}
+.filters button:hover, .filters button.active {
+  background: #e8232a;
+  color: #fff;
+}
+
+/* OTT SECTION */
+.ott-section { padding: 20px 24px 10px; }
+.ott-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.ott-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+}
+.ott-arrows { display: flex; gap: 6px; }
+.ott-arrow {
+  width: 30px; height: 30px;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.ott-arrow:hover { background: #e8232a; }
+
+/* NETFLIX STYLE SCROLL ROW */
+.ott-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.ott-row::-webkit-scrollbar { display: none; }
+
+/* WIDE LANDSCAPE CARD — exactly like Netflix */
+.ott-card {
+  flex-shrink: 0;
+  width: 240px;
+  cursor: pointer;
+  transition: transform 0.25s;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ott-card:hover { transform: scale(1.07); z-index: 10; }
+.ott-card img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  display: block;
+}
+.ott-card:hover img { filter: brightness(0.5); }
+.ott-card-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.95));
+  padding: 20px 8px 8px;
+}
+.ott-card-name {
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ott-card-rating { font-size: 0.68rem; color: #f5a623; margin-top: 2px; }
+.ott-badge {
+  position: absolute;
+  top: 6px; left: 6px;
+  background: #e8232a;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+.ott-badge.gold { background: #f5a623; color: #000; }
+
+/* DIVIDER */
+.divider { text-align: center; padding: 20px 24px 0; position: relative; }
+.divider::before { content: ''; position: absolute; top: 50%; left: 24px; right: 24px; height: 1px; background: #333; }
+.divider span { position: relative; background: #141414; padding: 0 14px; font-size: 0.72rem; letter-spacing: 2px; color: #666; }
+
+/* MAIN GRID */
+main { padding: 14px 24px 60px; }
+.section-title { font-size: 1.1rem; font-weight: bold; margin: 20px 0 10px; color: #e8232a; border-left: 3px solid #e8232a; padding-left: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+
+/* GRID CARD */
+.card {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #222;
+  aspect-ratio: 2/3;
+  transition: transform 0.25s;
+}
+.card:hover { transform: scale(1.05); z-index: 5; }
+.card img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.25s; }
+.card:hover img { filter: brightness(0.45); }
+.card-info { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.95)); padding: 20px 8px 8px; text-align: center; font-size: 0.75rem; }
+.card-rating { position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.8); color: #f5a623; font-size: 0.66rem; font-weight: bold; padding: 2px 5px; border-radius: 2px; }
+.card-coming { position: absolute; top: 5px; left: 5px; background: #f5a623; color: #000; font-size: 0.6rem; font-weight: bold; padding: 2px 6px; border-radius: 2px; }
+.card-hover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; opacity: 0; transition: opacity 0.25s; }
+.card:hover .card-hover { opacity: 1; }
+.play-btn { width: 42px; height: 42px; background: #e8232a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.card-hover span { font-size: 0.68rem; color: #f5a623; font-weight: bold; }
+
+/* MODAL */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
+.overlay.show { display: flex; }
+.modal { background: #1a1a1a; border-radius: 8px; max-width: 520px; width: 100%; overflow: hidden; animation: pop 0.25s ease; }
+@keyframes pop { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal img { width: 100%; height: 220px; object-fit: cover; }
+.modal-body { padding: 18px 20px 22px; }
+.modal-body h2 { color: #fff; margin-bottom: 5px; font-size: 1.3rem; }
+.meta { color: #aaa; font-size: 0.8rem; margin-bottom: 10px; }
+.modal-body p { font-size: 0.86rem; color: #ccc; line-height: 1.6; margin-bottom: 10px; }
+.modal-body small { font-size: 0.76rem; color: #888; display: block; margin-bottom: 16px; }
+.btns { display: flex; gap: 8px; }
+.btns button { padding: 8px 20px; border-radius: 4px; border: none; cursor: pointer; font-size: 0.85rem; font-weight: bold; }
+.btn-gray { background: rgba(255,255,255,0.2); color: #fff; }
+.btn-gray:hover { background: rgba(255,255,255,0.3); }
+.close-btn { float: right; background: none; border: none; color: #aaa; font-size: 1.3rem; cursor: pointer; }
+.close-btn:hover { color: #fff; }
+.empty { text-align: center; padding: 50px; color: #555; }
+
+/* TOAST */
+#toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(60px); background: #333; color: #fff; padding: 10px 22px; border-radius: 4px; font-size: 0.85rem; z-index: 9999; transition: transform 0.3s; pointer-events: none; }
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* BACK TO TOP */
+#topBtn { position: fixed; bottom: 22px; right: 18px; background: #e8232a; color: #fff; border: none; width: 38px; height: 38px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: none; z-index: 500; }
+#topBtn.show { display: flex; align-items: center; justify-content: center; }
+
+/* LIGHT THEME */
+body.light { background: #f0f0f0; color: #111; }
+body.light nav { background: #fff; border-color: #ddd; }
+body.light nav input { background: #eee; border-color: #ccc; color: #111; }
+body.light #themeBtn { border-color: #ccc; color: #111; }
+body.light .filters { background: #fff; border-color: #ddd; }
+body.light .filters button { background: #eee; color: #555; }
+body.light .ott-title { color: #111; }
+body.light .ott-arrow { background: #ddd; color: #111; }
+body.light .divider span { background: #f0f0f0; color: #aaa; }
+body.light .divider::before { background: #ddd; }
+body.light .card { background: #ddd; }
+body.light .card-info { color: #111; }
+body.light .modal { background: #fff; }
+body.light .modal-body h2 { color: #111; }
+body.light .modal-body p { color: #333; }
+body.light .meta { color: #555; }
+body.light small { color: #888 !important; }
+body.light .btn-gray { background: #ddd; color: #111; }
+body.light .close-btn { color: #999; }
+body.light #toast { background: #333; }
+body.light .empty { color: #999; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  nav input { width: 130px; }
+  .ott-card { width: 180px; }
+  .ott-card img { height: 102px; }
+}

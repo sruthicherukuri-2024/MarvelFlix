@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvel Flix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">Marvel Flix</div>
+  <div class="nav-right">
+    <input type="text" id="search" placeholder="🔍 Search..." oninput="render()">
+    <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+    <a href="/watchlist.html" style="background:#333; color:#fff; padding:5px 14px; border-radius:20px; font-size:0.8rem; text-decoration:none;">🔖 Watchlist</a>
+    <span id="navUser" style="font-size:0.85rem; color:#f5a623;"></span>
+    <button id="logoutBtn" onclick="logout()" style="display:none; background:#333; border:1px solid #555; color:#fff; padding:5px 12px; border-radius:20px; cursor:pointer; font-size:0.8rem;">Logout</button>
+    <a id="loginLink" href="/login.html" style="background:#e8232a; color:#fff; padding:5px 14px; border-radius:20px; font-size:0.8rem; text-decoration:none; font-weight:bold;">Login</a>
+  </div>
+</nav>
+
+<div class="filters">
+  <button class="active" onclick="setFilter('All',this)">All</button>
+  <button onclick="setFilter('Phase 1',this)">Phase 1</button>
+  <button onclick="setFilter('Phase 2',this)">Phase 2</button>
+  <button onclick="setFilter('Phase 3',this)">Phase 3</button>
+  <button onclick="setFilter('Phase 4',this)">Phase 4</button>
+  <button onclick="setFilter('Phase 5',this)">Phase 5</button>
+  <button onclick="setFilter('Phase 6',this)">Phase 6</button>
+  <button onclick="setFilter('Coming Soon',this)">🕐 Soon</button>
+</div>
+
+<div id="ottRows"></div>
+<div class="divider"><span>ALL MOVIES</span></div>
+<main id="main"></main>
+
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <img id="mImg" src="" alt="">
+    <div class="modal-body">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <h2 id="mTitle"></h2>
+      <div id="mMeta" class="meta"></div>
+      <p id="mDesc"></p>
+      <small id="mCast"></small>
+      <div class="btns">
+        <button class="btn-gray" id="mSave" onclick="toggleSave()">🔖 Save</button>
+      </div>
+
+      <!-- RATING SECTION -->
+      <div style="margin-top:14px; border-top:1px solid #333; padding-top:12px;">
+        <p style="font-size:0.85rem; color:#888; margin-bottom:8px;">⭐ Rate this movie:</p>
+        <div id="starRating" style="font-size:1.8rem; cursor:pointer; letter-spacing:4px;">
+          <span onclick="rateMovie(1)" id="s1">☆</span>
+          <span onclick="rateMovie(2)" id="s2">☆</span>
+          <span onclick="rateMovie(3)" id="s3">☆</span>
+          <span onclick="rateMovie(4)" id="s4">☆</span>
+          <span onclick="rateMovie(5)" id="s5">☆</span>
+        </div>
+        <div id="rateMsg" style="font-size:0.82rem; color:#f5a623; margin-top:6px;"></div>
+        <div id="avgRating" style="font-size:0.78rem; color:#888; margin-top:4px;"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<button id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="script.js"></script>
+</body>
+</html>
